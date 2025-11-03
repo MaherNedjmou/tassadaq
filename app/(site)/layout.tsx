@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {Tajawal, Reem_Kufi } from "next/font/google";
 import "../globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const tajawal = Tajawal({ 
+  subsets: ["arabic"], 
+  weight: ["400", "500", "700"], 
+  variable: "--font-tajawal",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const reemkufi = Reem_Kufi({ 
+  subsets: ["arabic"], 
+  weight: ["500", "700"], 
+  variable: "--font-reemkufi",
 });
 
 export const metadata: Metadata = {
@@ -23,9 +25,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="ar" dir="rtl">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${tajawal.variable} ${reemkufi.variable} font-tajawal min-h-screen antialiased`}
       >
         {children}
       </body>
