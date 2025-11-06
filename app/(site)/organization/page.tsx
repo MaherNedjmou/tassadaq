@@ -109,7 +109,7 @@ export default function OrganizationPage() {
                 type="tel"
                 value={phoneNumber}
                 onChange={(e) => setPhoneNumber(e.target.value.replace(/\D/g, '').substr(0, 10))}
-                className="w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none text-blue-900 text-lg"
+                className="w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none text-blue-900 text-lg text-right"
                 placeholder="05XXXXXXXX"
                 maxLength={10}
               />
@@ -167,7 +167,7 @@ export default function OrganizationPage() {
                 onChange={(e) => setDescription(e.target.value)}
                 className="w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none text-blue-900 text-lg"
                 rows={3}
-                placeholder="صف بإيجاز ما تقوم به مؤسستكم الخيرية..."
+                placeholder="صف بإيجاز ما تقوم به مؤسستكم وما يمكنكم تقديمه..."
               />
             </div>
 

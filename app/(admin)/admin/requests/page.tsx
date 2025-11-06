@@ -2,7 +2,7 @@
 const page = () => {
   return (
       <section>
-        <h1>Requests</h1>
+        <h1 className="text-3xl font-bold underline">Requests</h1>
       </section>
   )
 }

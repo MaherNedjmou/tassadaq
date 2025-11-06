@@ -213,7 +213,7 @@ export default function RequestPage() {
                     type="tel"
                     value={phoneNumber}
                     onChange={handlePhoneChange}
-                    className="w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:border-yellow-500 focus:outline-none transition-colors text-gray-800 text-lg"
+                    className="w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:border-yellow-500 focus:outline-none transition-colors text-gray-800 text-lg text-right"
                     placeholder="05XXXXXXXX"
                     maxLength={10}
                   />
