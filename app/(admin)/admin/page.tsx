@@ -3,65 +3,65 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { TrendingUp, Users, DollarSign, Building2, Calendar, ArrowUp, ArrowDown } from 'lucide-react';
+import { TrendingUp, Users, DollarSign, Building2, Calendar} from 'lucide-react';
 
 export default function StatisticsPage() {
 
   // Sample data for donations over time
   const donationsData = [
-    { name: 'جانفي', amount: 450000 },
-    { name: 'فيفري', amount: 520000 },
-    { name: 'مارس', amount: 480000 },
-    { name: 'افريل', amount: 650000 },
-    { name: 'ماي', amount: 720000 },
-    { name: 'جوان', amount: 680000 },
+    { name: 'جانفي', amount: 45000 },
+    { name: 'فيفري', amount: 52000 },
+    { name: 'مارس', amount: 48000 },
+    { name: 'افريل', amount: 65000 },
+    { name: 'ماي', amount: 72000 },
+    { name: 'جوان', amount: 68000 },
   ];
 
   // Sample data for requests by category
   const requestsData = [
-    { name: 'أرامل وأيتام', value: 145, color: '#10b981' },
-    { name: 'حالات صحية', value: 98, color: '#3b82f6' },
-    { name: 'طلاب محتاجون', value: 67, color: '#f59e0b' },
-    { name: 'عاطلون', value: 54, color: '#ef4444' },
-    { name: 'أسر محتاجة', value: 123, color: '#8b5cf6' },
-    { name: 'مسنون', value: 43, color: '#ec4899' },
+    { name: 'الأرامل والأيتام', value: 145, color: '#10b981' },
+    { name: 'قفة رمضان', value: 98, color: '#3b82f6' },
+    { name: 'أضحية العيد', value: 67, color: '#f59e0b' },
+    { name: 'التعليم', value: 54, color: '#ef4444' },
+    { name: 'العلاج', value: 123, color: '#8b5cf6' },
+    { name: 'المسنون', value: 43, color: '#ec4899' },
   ];
 
   // Sample data for donation categories
   const categoryData = [
-    { name: 'الأرامل والأيتام', amount: 1250000 },
-    { name: 'قفة رمضان', amount: 980000 },
-    { name: 'العلاج', amount: 750000 },
-    { name: 'التعليم', amount: 620000 },
-    { name: 'أضحية العيد', amount: 890000 },
-    { name: 'المسنون', amount: 430000 },
+    { name: 'الأرامل والأيتام', amount: 125000 },
+    { name: 'قفة رمضان', amount: 98000 },
+    { name: 'العلاج', amount: 75000 },
+    { name: 'التعليم', amount: 62000 },
+    { name: 'أضحية العيد', amount: 89000 },
+    { name: 'المسنون', amount: 43000 },
   ];
 
   // Stats cards data
   const stats = [
     {
-      title: 'إجمالي التبرعات',
+      title: 'إجمالي الصدقات',
       value: '250,000 دج',
       icon: DollarSign,
-      color: 'from-green-500 to-emerald-600',
-    },
-    {
-      title: 'طلبات المساعدة',
-      value: '530',
-      icon: Users,
-      color: 'from-blue-500 to-blue-600',
-    },
-    {
-      title: 'المؤسسات المشاركة',
-      value: '24',
-      icon: Building2,
       color: 'from-purple-500 to-purple-600',
     },
     {
       title: 'المتصدقون',
       value: '1,247',
       icon: TrendingUp,
+      color: 'from-green-500 to-emerald-600',
+    },
+    {
+      title: 'طلبات المساعدة',
+      value: '530',
+      icon: Users,
       color: 'from-yellow-500 to-orange-600',
+    },
+    {
+      title: 'المؤسسات المشاركة',
+      value: '24',
+      icon: Building2,
+      color: 'from-blue-500 to-blue-600',
     },
   ];
 
@@ -122,7 +122,7 @@ export default function StatisticsPage() {
               <Calendar className="w-5 h-5 text-green-600" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-gray-800">التبرعات الشهرية</h2>
+              <h2 className="text-xl font-bold text-gray-800">الصدقات الشهرية</h2>
               <p className="text-sm text-gray-500">آخر 6 أشهر</p>
             </div>
           </div>
@@ -210,7 +210,7 @@ export default function StatisticsPage() {
             <DollarSign className="w-5 h-5 text-purple-600" />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-gray-800">التبرعات حسب الفئة</h2>
+            <h2 className="text-xl font-bold text-gray-800">الصدقات حسب الفئة</h2>
             <p className="text-sm text-gray-500">مقارنة المبالغ المجمعة</p>
           </div>
         </div>
@@ -242,32 +242,6 @@ export default function StatisticsPage() {
             </defs>
           </BarChart>
         </ResponsiveContainer>
-      </motion.div>
-
-      {/* Recent Activity */}
-      <motion.div
-        className="mt-8 bg-white rounded-2xl shadow-lg p-6"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.6 }}
-      >
-        <h2 className="text-xl font-bold text-gray-800 mb-4">النشاط الأخير</h2>
-        <div className="space-y-4">
-          {[
-            { type: 'donation', text: 'تبرع جديد بقيمة 50,000 دج لفئة الأرامل والأيتام', time: 'منذ 5 دقائق', color: 'green' },
-            { type: 'request', text: 'طلب مساعدة جديد - حالة صحية', time: 'منذ 15 دقيقة', color: 'blue' },
-            { type: 'organization', text: 'انضمام مؤسسة خيرية جديدة', time: 'منذ ساعة', color: 'purple' },
-            { type: 'donation', text: 'تبرع جديد بقيمة 25,000 دج لفئة التعليم', time: 'منذ ساعتين', color: 'green' },
-          ].map((activity, index) => (
-            <div key={index} className="flex items-center gap-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition">
-              <div className={`w-2 h-2 rounded-full bg-${activity.color}-500`} />
-              <div className="flex-1">
-                <p className="text-gray-800 font-medium">{activity.text}</p>
-                <p className="text-sm text-gray-500">{activity.time}</p>
-              </div>
-            </div>
-          ))}
-        </div>
       </motion.div>
     </div>
   );

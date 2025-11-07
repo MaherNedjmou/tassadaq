@@ -9,7 +9,6 @@ import {
   UtensilsCrossed,
   School,
   BookOpenCheck,
-  Building2,
   HelpCircle,
 } from 'lucide-react';
 

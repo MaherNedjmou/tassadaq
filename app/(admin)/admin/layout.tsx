@@ -1,5 +1,18 @@
 import "../../globals.css";
+import {Tajawal, Reem_Kufi } from "next/font/google";
 import AdminSidebar from "@/app/components/AdminSidebar";
+
+const tajawal = Tajawal({ 
+  subsets: ["arabic"], 
+  weight: ["400", "500", "700"], 
+  variable: "--font-tajawal",
+});
+
+const reemkufi = Reem_Kufi({ 
+  subsets: ["arabic"], 
+  weight: ["500", "700"], 
+  variable: "--font-reemkufi",
+});
 
 export default function AdminLayout({
   children,
@@ -9,7 +22,7 @@ export default function AdminLayout({
   return (
     <html lang="ar" dir="rtl">
       <body className="antialiased">
-        <div className="flex min-h-screen">
+        <div className={`${tajawal.variable} ${reemkufi.variable} font-tajawal flex min-h-screen`}>
           {/* Sidebar */}
           <AdminSidebar />
           {/* Main Content */}
