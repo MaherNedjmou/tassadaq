@@ -45,12 +45,27 @@ const Navbar = () => {
         transition={{ delay: 0.2 }}
       >
         <h1
-          className={`text-2xl font-bold font-reemkufi transition-colors duration-300 ${
+          className={`hidden md:block text-2xl font-bold font-reemkufi transition-colors duration-300 ${
             scrolled ? 'text-green-700' : 'text-gray-50'
           }`}
         >
           تَصَدَّق | Tassadaq
         </h1>
+
+        {scrolled && (
+          <motion.div
+            className="flex md:hidden items-center"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 20 }}
+            transition={{ duration: 0.3 }}
+          >
+            <h1 className="text-xl font-bold font-reemkufi text-green-700">
+              تَصَدَّق | Tassadaq
+            </h1>
+          </motion.div>
+        )}
+
       </motion.div>
     </motion.nav>
   );
