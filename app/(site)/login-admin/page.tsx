@@ -1,8 +1,11 @@
 'use client';
 
+import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Lock, User, Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import { Lock, User, Eye, EyeOff } from 'lucide-react';
+import logo from '@/public/logo.png';
 
 export default function AdminLoginPage() {
   const [username, setUsername] = useState('');
@@ -44,33 +47,6 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen bg-linear-to-br from-green-50 via-emerald-50 to-teal-50 flex items-center justify-center px-4 py-12 relative overflow-hidden">
-      {/* Animated background circles */}
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          className="absolute top-1/4 left-1/4 w-96 h-96 bg-green-200/30 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-emerald-200/30 rounded-full blur-3xl"
-          animate={{
-            scale: [1.2, 1, 1.2],
-            opacity: [0.5, 0.3, 0.5],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-      </div>
 
       <motion.div
         className="w-full max-w-md relative z-10"
@@ -86,11 +62,11 @@ export default function AdminLoginPage() {
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           <motion.div
-            className="inline-flex items-center justify-center w-20 h-20 bg-linear-to-br from-green-600 to-emerald-600 rounded-2xl mb-6 shadow-2xl"
+            className="inline-flex items-center justify-center w-20 h-20 mb-6 "
             whileHover={{ scale: 1.05, rotate: 5 }}
             transition={{ type: "spring", stiffness: 300 }}
           >
-            <ShieldCheck className="w-10 h-10 text-white" />
+            <Image src={logo} alt="Logo" width={100} height={100}></Image>
           </motion.div>
           <h1 className="text-4xl font-bold text-green-800 mb-2 font-reemkufi">
             لوحة تحكم المسؤول
@@ -215,12 +191,12 @@ export default function AdminLoginPage() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <a
+          <Link
             href="/"
-            className="text-green-700 hover:text-green-800 transition-colors text-sm font-semibold"
+            className="text-green-600 hover:text-green-800 text-sm font-medium transition-colors"
           >
-            ← العودة إلى الصفحة الرئيسية
-          </a>
+            العودة إلى الصفحة الرئيسية
+          </Link>
         </motion.div>
       </motion.div>
     </div>

@@ -3,9 +3,10 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { LineChart, Line, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { TrendingUp, Users, DollarSign, Building2, Calendar} from 'lucide-react';
+import { TrendingUp, Users, DollarSign, Building2, Calendar, ArrowUp, ArrowDown } from 'lucide-react';
 
 export default function StatisticsPage() {
+  const [timeRange, setTimeRange] = useState('month');
 
   // Sample data for donations over time
   const donationsData = [
@@ -66,7 +67,7 @@ export default function StatisticsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-green-50 via-emerald-50 to-teal-50 p-6">
+    <div className="min-h-screen bg-purple-50 p-6">
       {/* Header */}
       <motion.div
         className="mb-8"
@@ -74,11 +75,10 @@ export default function StatisticsPage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <h1 className="text-4xl font-bold text-green-800 mb-2 font-reemkufi">
+        <h1 className="text-4xl font-bold text-purple-800 mb-2 font-reemkufi">
           لوحة الإحصائيات
         </h1>
       </motion.div>
-
 
       {/* Stats Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -122,24 +122,32 @@ export default function StatisticsPage() {
               <Calendar className="w-5 h-5 text-green-600" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-gray-800">الصدقات الشهرية</h2>
+              <h2 className="text-xl font-bold text-gray-800">التبرعات الشهرية</h2>
               <p className="text-sm text-gray-500">آخر 6 أشهر</p>
             </div>
           </div>
           <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={donationsData}>
+            <LineChart data={donationsData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-              <XAxis dataKey="name" stroke="#6b7280" />
-              <YAxis stroke="#6b7280" />
+              <XAxis 
+                dataKey="name" 
+                stroke="#6b7280"
+                style={{ fontSize: '14px', fontFamily: 'inherit' }}
+              />
+              <YAxis 
+                stroke="#6b7280"
+                style={{ fontSize: '14px' }}
+              />
               <Tooltip 
                 contentStyle={{ 
                   backgroundColor: '#fff', 
                   border: '1px solid #e5e7eb',
                   borderRadius: '8px',
-                  boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
+                  boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
+                  direction: 'rtl'
                 }}
               />
-              <Legend />
+              <Legend wrapperStyle={{ direction: 'rtl' }} />
               <Line 
                 type="monotone" 
                 dataKey="amount" 
@@ -176,8 +184,8 @@ export default function StatisticsPage() {
                 cx="50%"
                 cy="50%"
                 labelLine={false}
-                label={({ name, percent }: any) => `${name} ${(percent * 100).toFixed(0)}%`}
-                outerRadius={100}
+                label={false}
+                outerRadius={90}
                 fill="#8884d8"
                 dataKey="value"
               >
@@ -190,8 +198,15 @@ export default function StatisticsPage() {
                   backgroundColor: '#fff', 
                   border: '1px solid #e5e7eb',
                   borderRadius: '8px',
-                  boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
+                  boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
+                  direction: 'rtl'
                 }}
+              />
+              <Legend 
+                verticalAlign="bottom" 
+                height={36}
+                wrapperStyle={{ direction: 'rtl', paddingTop: '20px' }}
+                formatter={(value, entry: any) => `${entry.payload.name} (${entry.payload.value})`}
               />
             </PieChart>
           </ResponsiveContainer>
@@ -210,24 +225,32 @@ export default function StatisticsPage() {
             <DollarSign className="w-5 h-5 text-purple-600" />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-gray-800">الصدقات حسب الفئة</h2>
+            <h2 className="text-xl font-bold text-gray-800">التبرعات حسب الفئة</h2>
             <p className="text-sm text-gray-500">مقارنة المبالغ المجمعة</p>
           </div>
         </div>
         <ResponsiveContainer width="100%" height={350}>
-          <BarChart data={categoryData}>
+          <BarChart data={categoryData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-            <XAxis dataKey="name" stroke="#6b7280" />
-            <YAxis stroke="#6b7280" />
+            <XAxis 
+              dataKey="name" 
+              stroke="#6b7280"
+              style={{ fontSize: '12px', fontFamily: 'inherit' }}
+            />
+            <YAxis 
+              stroke="#6b7280"
+              style={{ fontSize: '14px' }}
+            />
             <Tooltip 
               contentStyle={{ 
                 backgroundColor: '#fff', 
                 border: '1px solid #e5e7eb',
                 borderRadius: '8px',
-                boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)'
+                boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
+                direction: 'rtl'
               }}
             />
-            <Legend />
+            <Legend wrapperStyle={{ direction: 'rtl' }} />
             <Bar 
               dataKey="amount" 
               fill="url(#colorGradient)" 
@@ -243,6 +266,7 @@ export default function StatisticsPage() {
           </BarChart>
         </ResponsiveContainer>
       </motion.div>
+
     </div>
   );
 }

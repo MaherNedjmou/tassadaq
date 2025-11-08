@@ -93,7 +93,7 @@ export default function DonatePage() {
     setIsProcessing(true);
     setTimeout(() => {
       console.log('Payment completed:', { amount, category, paymentMethod, paymentData });
-      alert('✅ تمت عملية الصدقة بنجاح! جزاك الله خيراً');
+      alert('تمت عملية الصدقة بنجاح! جزاك الله خيراً');
       // Reset form
       setStep(1);
       setAmount('');

@@ -13,7 +13,7 @@ export default function AdminRequestsPage() {
   const requests = [
     {
       id: "REQ-001",
-      phone: "0551******",
+      phone: "0551284416",
       category: "widows",
       categoryLabel: "الأرامل والأيتام",
       idCard: "id_001.jpg",
@@ -23,7 +23,7 @@ export default function AdminRequestsPage() {
     },
     {
       id: "REQ-002",
-      phone: "0770******",
+      phone: "0770776651",
       category: "ramadan",
       categoryLabel: "قفة رمضان",
       idCard: "id_022.jpg",
@@ -33,7 +33,7 @@ export default function AdminRequestsPage() {
     },
     {
       id: "REQ-003",
-      phone: "0662******",
+      phone: "0662334455",
       category: "health",
       categoryLabel: "العلاج",
       idCard: "id_145.jpg",
@@ -76,11 +76,11 @@ export default function AdminRequestsPage() {
     }).format(new Date(d));
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-green-50 via-emerald-50 to-teal-50 p-8">
+    <div className="min-h-screen bg-yellow-50  p-8">
 
       {/* ✅ Header */}
       <motion.h1
-        className="text-4xl font-bold text-green-800 mb-6 font-reemkufi"
+        className="text-4xl font-bold text-yellow-600 mb-6 font-reemkufi"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
       >
@@ -109,7 +109,7 @@ export default function AdminRequestsPage() {
         </motion.div>
       </div>
 
-      {/* ✅ Filters */}
+      {/* Filters */}
       <motion.div
         className="bg-white rounded-2xl shadow-lg p-6 mb-8"
         initial={{ opacity: 0, y: 20 }}
@@ -125,7 +125,7 @@ export default function AdminRequestsPage() {
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-green-500"
+              className="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-yellow-500"
             >
               <option value="all">الكل</option>
               {Object.entries(categories).map(([key, label]) => (
@@ -142,7 +142,7 @@ export default function AdminRequestsPage() {
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-green-500"
+              className="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-yellow-500"
             >
               <option value="all">الكل</option>
               <option value="pending">قيد المراجعة</option>
@@ -157,7 +157,7 @@ export default function AdminRequestsPage() {
       {/* ✅ Requests Table */}
       <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
         <table className="w-full text-right" dir="rtl">
-          <thead className="bg-green-700 text-white">
+          <thead className="bg-yellow-600 text-white">
             <tr>
               <th className="p-4 text-sm font-semibold">رقم الطلب</th>
               <th className="p-4 text-sm font-semibold">رقم الهاتف</th>
@@ -177,7 +177,7 @@ export default function AdminRequestsPage() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className="border-b border-gray-200 hover:bg-green-50"
+                className="border-b border-gray-200 hover:bg-yellow-50"
               >
                 <td className="p-3 font-semibold text-gray-800">{req.id}</td>
                 <td className="p-3 text-gray-700">{req.phone}</td>
@@ -231,7 +231,7 @@ export default function AdminRequestsPage() {
         </table>
       </div>
 
-      {/* ✅ Fake Preview Modal (No backend required) */}
+      {/* Fake Preview Modal (No backend required) */}
       {previewFile && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
           <div className="bg-white rounded-xl p-6 max-w-md w-full relative">
