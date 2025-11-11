@@ -2,11 +2,21 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { UsersThreeIcon,
+        BasketIcon,
+        StarAndCrescentIcon,
+        TShirtIcon,
+        GraduationCapIcon,
+        FirstAidKitIcon,
+        HeartbeatIcon,
+        SketchLogoIcon,
+        } from '@phosphor-icons/react';
+
 
 export default function DonatePage() {
   const [step, setStep] = useState(1);
   const [amount, setAmount] = useState('');
-  const [category, setCategory] = useState('general');
+  const [category, setCategory] = useState('widows_orphans');
   const [paymentMethod, setPaymentMethod] = useState('cib');
   
   // Payment form fields
@@ -113,14 +123,46 @@ export default function DonatePage() {
   const predefinedAmounts = [100, 500, 1000, 5000, 10000];
 
   const categories = [
-    { value: 'widows_orphans', label: 'الأرامل والأيتام' },
-    { value: 'ramadan', label: 'قفة رمضان' },
-    { value: 'eid_aladha', label: 'أضحية العيد' },
-    { value: 'education', label: 'التعليم' },
-    { value: 'health', label: 'العلاج'},
-    { value: 'elderly', label: 'المسنون' },
-    { value: 'refugees', label: 'اللاجئون' },
-    { value: 'marriage', label: 'مساعدات الزواج' },
+    {
+      value: "widows_orphans",
+      label: "الأرامل والأيتام",
+      icon: <UsersThreeIcon size={30}   />,
+    },
+    {
+      value: "ramadan",
+      label: "قفة رمضان",
+      icon: <BasketIcon size={30}   />,
+    },
+    {
+      value: "eid_aladha",
+      label: "أضحية العيد",
+      icon: <StarAndCrescentIcon size={30}   />,
+    },
+    {
+      value: "eid_alfitr",
+      label: "ملابس العيد",
+      icon: <TShirtIcon size={30}   />,
+    },
+    {
+      value: "education",
+      label: "التعليم",
+      icon: <GraduationCapIcon size={30}   />,
+    },
+    {
+      value: "health",
+      label: "العلاج",
+      icon: <FirstAidKitIcon size={30}   />,
+    },
+    {
+      value: "elderly",
+      label: "المسنون",
+      icon: <HeartbeatIcon size={30}   />,
+    },
+    {
+      value: "marriage",
+      label: "نفقات الزواج",
+      icon: <SketchLogoIcon size={30}   />,
+    },
   ];
 
   const paymentMethods = [
@@ -245,44 +287,10 @@ export default function DonatePage() {
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
                     >
-                      {/* Basket Icon */}
-                      <svg 
-                        className="w-16 h-16 mb-3" 
-                        viewBox="0 0 64 64" 
-                        fill="none" 
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        {/* Basket body */}
-                        <path 
-                          d="M12 24 L16 52 C16 54 17 56 20 56 L44 56 C47 56 48 54 48 52 L52 24 Z" 
-                          fill={category === cat.value ? '#86efac' : '#d1d5db'}
-                          stroke={category === cat.value ? '#16a34a' : '#6b7280'}
-                          strokeWidth="2"
-                        />
-                        {/* Basket rim */}
-                        <rect 
-                          x="8" 
-                          y="20" 
-                          width="48" 
-                          height="6" 
-                          rx="2"
-                          fill={category === cat.value ? '#22c55e' : '#9ca3af'}
-                          stroke={category === cat.value ? '#16a34a' : '#6b7280'}
-                          strokeWidth="2"
-                        />
-                        {/* Basket handle */}
-                        <path 
-                          d="M20 20 C20 12 24 8 32 8 C40 8 44 12 44 20" 
-                          stroke={category === cat.value ? '#16a34a' : '#6b7280'}
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          fill="none"
-                        />
-                        {/* Basket weave pattern */}
-                        <line x1="24" y1="28" x2="26" y2="50" stroke={category === cat.value ? '#16a34a' : '#6b7280'} strokeWidth="1.5" opacity="0.4"/>
-                        <line x1="32" y1="28" x2="32" y2="50" stroke={category === cat.value ? '#16a34a' : '#6b7280'} strokeWidth="1.5" opacity="0.4"/>
-                        <line x1="40" y1="28" x2="38" y2="50" stroke={category === cat.value ? '#16a34a' : '#6b7280'} strokeWidth="1.5" opacity="0.4"/>
-                      </svg>
+                      {/* Category Icon */}
+                      {cat.icon && (
+                        <span className={`text-5xl mb-2 ${category === cat.value ? 'text-green-700' : ''}`}>{cat.icon}</span>
+                      )}
                       
                       {/* Category Name */}
                       <span className={`text-gray-800 font-bold text-base text-center ${

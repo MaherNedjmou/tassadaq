@@ -71,11 +71,11 @@ export default function AdminDonationsPage() {
     'widows_orphans': 'الأرامل والأيتام',
     'ramadan': 'قفة رمضان',
     'eid_aladha': 'أضحية العيد',
+    'eid_alfitr': 'ملابس العيد',
     'education': 'التعليم',
     'health': 'العلاج',
     'elderly': 'المسنون',
-    'refugees': 'اللاجئون',
-    'marriage': 'مساعدات الزواج'
+    'marriage': 'نفقات الزواج'
   };
 
   const paymentMethods: { [key: string]: string } = {

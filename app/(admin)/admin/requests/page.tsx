@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Eye, X, FileText } from "lucide-react";
+import { filter } from "framer-motion/client";
 
 export default function AdminRequestsPage() {
   const [previewFile, setPreviewFile] = useState<string | null>(null);
@@ -44,9 +45,14 @@ export default function AdminRequestsPage() {
   ];
 
   const categories: Record<string, string> = {
-    widows: "الأرامل والأيتام",
-    ramadan: "قفة رمضان",
-    health: "العلاج",
+    widows_orphans: 'الأرامل والأيتام',
+    ramadan: 'قفة رمضان',
+    eid_aladha: 'أضحية العيد',
+    eid_alfitr: 'ملابس العيد',
+    education: 'التعليم',
+    health: 'العلاج',
+    elderly: 'المسنون',
+    marriage: 'نفقات الزواج'
   };
 
   const statusStyles: any = {
@@ -55,14 +61,14 @@ export default function AdminRequestsPage() {
     rejected: "bg-red-100 text-red-700 border-red-300",
   };
 
-  // ✅ Filter results
+  // Filter results
   const filtered = requests.filter((r) => {
     const matchCat = filterCategory === "all" || r.category === filterCategory;
     const matchStatus = filterStatus === "all" || r.status === filterStatus;
     return matchCat && matchStatus;
   });
 
-  // ✅ Statistics
+  // Statistics
   const totalRequests = filtered.length;
   const pendingCount = filtered.filter((r) => r.status === "pending").length;
 
@@ -78,7 +84,7 @@ export default function AdminRequestsPage() {
   return (
     <div className="min-h-screen bg-yellow-50  p-8">
 
-      {/* ✅ Header */}
+      {/* Header */}
       <motion.h1
         className="text-4xl font-bold text-yellow-600 mb-6 font-reemkufi"
         initial={{ opacity: 0, y: -20 }}
@@ -87,7 +93,7 @@ export default function AdminRequestsPage() {
         طلبات المساعدة
       </motion.h1>
 
-      {/* ✅ Statistics */}
+      {/* Statistics */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
 
         <motion.div
@@ -154,7 +160,7 @@ export default function AdminRequestsPage() {
         </div>
       </motion.div>
 
-      {/* ✅ Requests Table */}
+      {/*Requests Table */}
       <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
         <table className="w-full text-right" dir="rtl">
           <thead className="bg-yellow-600 text-white">
@@ -171,7 +177,14 @@ export default function AdminRequestsPage() {
           </thead>
 
           <tbody>
-            {filtered.map((req, i) => (
+            { filtered.length === 0 ? (
+                <tr>
+                  <td colSpan={6} className="px-6 py-12 text-center text-gray-500">
+                    لا توجد طلبات
+                  </td>
+                </tr>
+            ) : (
+            filtered.map((req, i) => (
               <motion.tr
                 key={req.id}
                 initial={{ opacity: 0, x: 20 }}
@@ -226,7 +239,8 @@ export default function AdminRequestsPage() {
                   </div>
                 </td>
               </motion.tr>
-            ))}
+            ))
+          )}
           </tbody>
         </table>
       </div>

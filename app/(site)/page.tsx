@@ -116,7 +116,7 @@ export default function Home() {
               href="/request"
               className="bg-white text-yellow-800 px-6 py-2.5 md:px-5 md:py-2 rounded-lg font-semibold hover:bg-yellow-100 transition text-base md:text-xl"
             >
-              طلب مساعدة
+              اطلب المساعدة
             </Link>
           </motion.div>
         </div>
