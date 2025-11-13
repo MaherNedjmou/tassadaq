@@ -6,7 +6,7 @@ import {
   Stethoscope,
   Pill,
   UtensilsCrossed,
-  School,
+  House,
   BookOpenCheck,
   HelpCircle,
 } from "lucide-react";
@@ -18,7 +18,7 @@ export default function AdminOrganizationsPage() {
     | "عيادة"
     | "صيدلية"
     | "مطعم"
-    | "مدرسة خاصة"
+    | "دار العجزة"
     | "دروس دعم"
     | "أخرى";
 
@@ -26,7 +26,7 @@ export default function AdminOrganizationsPage() {
     "عيادة": <Stethoscope className="w-5 h-5 text-blue-700" />,
     "صيدلية": <Pill className="w-5 h-5 text-blue-700" />,
     "مطعم": <UtensilsCrossed className="w-5 h-5 text-blue-700" />,
-    "مدرسة خاصة": <School className="w-5 h-5 text-blue-700" />,
+    "دار العجزة": <House className="w-5 h-5 text-blue-700" />,
     "دروس دعم": <BookOpenCheck className="w-5 h-5 text-blue-700" />,
     "أخرى": <HelpCircle className="w-5 h-5 text-blue-700" />,
   };

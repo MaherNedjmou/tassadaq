@@ -6,8 +6,8 @@ import {
   CheckCircle,
   Stethoscope,
   Pill,
+  House, 
   UtensilsCrossed,
-  School,
   BookOpenCheck,
   HelpCircle,
 } from 'lucide-react';
@@ -24,8 +24,8 @@ export default function OrganizationPage() {
     { name: 'عيادة', icon: <Stethoscope className="w-5 h-5 text-blue-700" /> },
     { name: 'صيدلية', icon: <Pill className="w-5 h-5 text-blue-700" /> },
     { name: 'مطعم', icon: <UtensilsCrossed className="w-5 h-5 text-blue-700" /> },
-    { name: 'مدرسة خاصة', icon: <School className="w-5 h-5 text-blue-700" /> },
     { name: 'دروس دعم', icon: <BookOpenCheck className="w-5 h-5 text-blue-700" /> },
+    { name: 'دار العجزة', icon: <House className="w-5 h-5 text-blue-700" /> },
     { name: 'أخرى', icon: <HelpCircle className="w-5 h-5 text-blue-700" /> },
   ];
 
