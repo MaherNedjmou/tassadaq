@@ -26,12 +26,12 @@ export default function AdminLoginPage() {
 
     // Simulate API call
     setTimeout(() => {
-      // Demo credentials - replace with actual authentication
+      
       if (username === 'admin' && password === '1234') {
         console.log('Login successful');
         alert('تم تسجيل الدخول بنجاح!');
         // Redirect to dashboard
-        window.location.href = '/admin/'; // Replace with actual route
+        window.location.href = '/admin/';
       } else {
         setError('اسم المستخدم أو كلمة المرور غير صحيحة');
         setIsLoading(false);

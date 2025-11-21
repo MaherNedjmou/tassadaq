@@ -1,9 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { DollarSign, Users, Building2, BarChart3, LogOut, Menu, X } from 'lucide-react';
+import logo from '@/public/logo.png';
 
 export default function AdminSidebar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -59,18 +61,8 @@ export default function AdminSidebar() {
       >
         {/* Logo / Title */}
         <div className="mb-10">
-          <div className="flex items-center justify-center w-20 h-20 bg-linear-to-br from-green-600 to-emerald-600 rounded-2xl mx-auto mb-4 shadow-xl">
-            <svg 
-              className="w-12 h-12 text-white" 
-              viewBox="0 0 24 24" 
-              fill="none" 
-              stroke="currentColor" 
-              strokeWidth="2"
-            >
-              <path d="M12 2L2 7l10 5 10-5-10-5z" />
-              <path d="M2 17l10 5 10-5" />
-              <path d="M2 12l10 5 10-5" />
-            </svg>
+          <div className="flex items-center justify-center mx-auto">
+            <Image src={logo} alt="تَصَدَّق Logo" width={40} height={40} />
           </div>
           <h2 className="text-center text-green-800 font-bold text-xl font-reemkufi">لوحة التحكم</h2>
         </div>
