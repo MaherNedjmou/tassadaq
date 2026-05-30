@@ -60,7 +60,7 @@ const Footer = () => {
           <p className="text-sm text-green-100">
             © 2025 منصة تَصَدَّق. جميع الحقوق محفوظة.
           </p>
-          <p className="text-sm text-green-100">
+          {/* <p className="text-sm text-green-100">
             تم تطوير المنصة من طرف{" "}
             <Link
               href="https://www.linkedin.com/in/mahernedjmou"
@@ -69,7 +69,7 @@ const Footer = () => {
             >
               Maher Nedjmou
             </Link>
-          </p>
+          </p> */}
         </div>
 
       </div>
