@@ -61,6 +61,24 @@ The interface is in Arabic and uses a right-to-left (RTL) layout.
 
 > **Current implementation note:** This repository currently contains the frontend interface and prototype flows. Form submissions and payment confirmation are simulated in the browser; they are not connected to a production backend, database, or payment gateway. The dashboard charts currently use sample data. Do not use real payment-card details or sensitive personal documents with this prototype.
 
+## Screenshots
+
+### Homepage
+<p align="center">
+  <img src="docs/screenshots/homepage.png" width="90%" alt="Tassadaq Homepage"/>
+</p>
+
+### Donation Platform
+<p align="center">
+  <img src="docs/screenshots/donation.png" width="90%" alt="Donation Page"/>
+</p>
+
+### Assistance Request
+<p align="center">
+  <img src="docs/screenshots/request.png" width="90%" alt="Assistance Request Page"/>
+</p>
+
+
 ## Tech Stack
 
 | Technology | Purpose |
